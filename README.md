@@ -30,7 +30,7 @@ Acrescente `?para=Nome` ao endereço e a mensagem final fala com a pessoa.
 | `js/cenas.js` | Animação de cada item, versão certa e errada, e o final |
 | `js/modelos.js` | Gatos, cabana, pinheiros e demais modelos, feitos por código |
 | `js/mundo.js` | Globo, mesa, céu, aurora, neve e luzes |
-| `js/som.js` | Sons sintetizados |
+| `js/som.js` | Efeitos e música de fundo, sintetizados na hora |
 | `js/main.js` | Câmera, cartas e andamento da partida |
 
 `node testes/regras.test.mjs` percorre as 3.628.800 ordens e confirma que só uma vence (também revela a solução).

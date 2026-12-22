@@ -196,7 +196,7 @@ export function criarCenas(motor, W) {
   }
 
   async function final(retrato) {
-    som.melodia(); anima(3, (k) => { u.aurora.value = k; });
+    som.silenciarFundo(12); som.melodia(); anima(3, (k) => { u.aurora.value = k; });
     const g = M.gato({ gorro: true }); g.name = 'gigante'; const s = retrato ? 8 : 9.5, fim = retrato ? V(0.6, 3.2, -11) : V(8.6, -3.4, -7.5); g.scale.setScalar(s); g.rotation.y = retrato ? 0 : -0.42; motor.cena.add(g); viva(g);
     const l = new THREE.PointLight('#ffb066', 9, 0, 1.2); l.position.set(-0.6, 1.5, 1.6); g.add(l);
     anima(3.5, (k) => { g.position.set(fim.x, fim.y - 13 * (1 - suave(k)), fim.z); }, 1.2).then(() => som.miau(0.55));

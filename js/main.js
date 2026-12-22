@@ -155,6 +155,9 @@ $('#agitar').addEventListener('click', agitar); $('#denovo').addEventListener('c
 const botaoSom = $('#som'), rotular = () => { botaoSom.textContent = som.estaMudo() ? 'Som desligado' : 'Som ligado'; botaoSom.setAttribute('aria-pressed', !som.estaMudo()); }; rotular();
 botaoSom.addEventListener('click', () => { som.acordar(); som.alternarMudo(); rotular(); });
 
+// a música começa no primeiro toque ou tecla: os navegadores não deixam tocar antes disso
+for (const ev of ['pointerup', 'keydown']) addEventListener(ev, som.acordar, { once: true });
+
 /* ── começo ── */
 C.limpar(); pintarMesa(); ajustar(); passo(0.01); comp.render();
 $('#carregando').classList.add('some'); setTimeout(() => $('#carregando').remove(), 900);
