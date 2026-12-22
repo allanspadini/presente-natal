@@ -1,0 +1,72 @@
+@font-face { font-family: "Elsie Swash Caps"; font-weight: 400; src: url(fonts/elsie-swash-caps-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Elsie Swash Caps"; font-weight: 900; src: url(fonts/elsie-swash-caps-latin-900-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+:root { --noite: #0b0709; --papel: #f3e3c5; --papel2: #dfc698; --tinta: #3a1d12; --laranja: #f28a2a; --creme: #fbeedb; --lacre: #a81d2b; --pinho: #2c6a4d; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--noite); color: var(--creme); font: 400 18px/1.35 "Alegreya Sans", sans-serif; -webkit-tap-highlight-color: transparent; }
+#tela { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#tela:active { cursor: grabbing; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+
+header { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: max(16px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); pointer-events: none; text-shadow: 0 1px 8px #000a; }
+h1 { font: 900 clamp(21px, 2.6vw, 34px)/1.05 "Elsie Swash Caps", serif; }
+#placar { opacity: .82; font-size: 16px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+nav button { min-height: 40px; padding: 6px 14px; border-radius: 20px; font-size: 16px; background: #1c0f0fb8; white-space: nowrap; }
+nav button:hover { background: #4a2016; }
+
+#rodape { position: fixed; inset: auto 0 0; padding: 0 14px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; }
+#rodape button { pointer-events: auto; }
+#fala { min-height: 1.35em; max-width: 78ch; text-align: center; text-wrap: balance; font-size: clamp(18px, 1.7vw, 23px); padding: 6px 18px; border-radius: 22px; background: #140b0dcc; }
+#fala:empty { visibility: hidden; }
+#fala.entra { animation: sobe .45s cubic-bezier(.2,.8,.3,1); }
+#fala.certo { color: #ffd88e; }
+#fala.errado { color: #c6d8f2; }
+@keyframes sobe { from { opacity: 0; transform: translateY(12px); } }
+
+/* cartas: etiquetas de presente em papel pardo */
+#mesa { display: grid; grid-template-columns: repeat(10, minmax(0, 104px)); gap: 10px; width: 100%; justify-content: center; transition: opacity .3s; }
+.carta { position: relative; padding: 22px 4px 13px; display: flex; flex-direction: column; align-items: center; color: var(--tinta); background: linear-gradient(170deg, var(--papel), var(--papel2)); clip-path: polygon(20% 0, 80% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); transition: transform .25s cubic-bezier(.2,.9,.3,1.3), filter .25s; }
+.carta::before { content: ""; position: absolute; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #2a1310; box-shadow: 0 0 0 3px #b98a4b; }
+.carta canvas { width: min(100%, 76px); aspect-ratio: 1; object-fit: contain; transition: transform .25s; user-select: none; }
+.carta .nome { font: 900 16px/1.1 "Elsie Swash Caps", serif; }
+.carta:not(:disabled):hover { transform: translateY(-9px) rotate(-1.2deg); }
+.carta:not(:disabled):hover canvas { transform: scale(1.12); }
+.carta:focus-visible { outline: none; box-shadow: inset 0 0 0 4px var(--laranja); }
+.espera .carta { cursor: default; }
+.espera .carta:not(.usada) { filter: brightness(.72); transform: none; }
+.usada { cursor: default; filter: brightness(.42) saturate(.6); }
+.lacre { position: absolute; inset: 0; display: none; place-items: center; font: 900 42px/1 "Elsie Swash Caps", serif; color: #fff; text-shadow: 0 2px 10px #000; }
+.usada .lacre { display: grid; }
+.usada canvas { opacity: .5; }
+
+#fim { display: none; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 26px 20px; border-radius: 26px; background: #170c0ee0; pointer-events: auto; max-width: 100%; animation: sobe .6s cubic-bezier(.2,.8,.3,1); }
+.fim #fim { display: flex; } .fim #mesa, .fim #fala { display: none; }
+#resultado { font: 900 clamp(28px, 3.6vw, 46px)/1.05 "Elsie Swash Caps", serif; }
+.vitoria #resultado { color: #ffc65c; }
+#dica { max-width: 46ch; text-wrap: balance; }
+#ordem { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0; counter-reset: n; }
+#ordem li { counter-increment: n; width: 54px; padding: 4px 4px 0; border-radius: 12px; background: #3a2530; font-size: 14px; line-height: 1.5; }
+#ordem li::after { content: counter(n) "º ✗"; color: #c6d8f2; }
+#ordem li.ok { background: var(--pinho); } #ordem li.ok::after { content: counter(n) "º ✓"; color: #fff; }
+#ordem canvas { display: block; width: 100%; } #ordem li.nao canvas { filter: grayscale(.8) brightness(.75); }
+#denovo { min-height: 48px; padding: 8px 28px; border-radius: 26px; background: var(--laranja); color: #2b1206; font-weight: 700; font-size: 19px; }
+#denovo:hover { background: #ffa548; }
+#carregando { position: fixed; inset: 0; display: grid; place-items: center; background: var(--noite); font: 400 26px "Elsie Swash Caps", serif; transition: opacity .8s; }
+#carregando.some { opacity: 0; pointer-events: none; }
+
+@media (min-width: 1000px) { /* painel final em faixa, na altura das cartas */
+  #fim { display: none; grid-template: "t o b" auto "d o b" auto / minmax(220px, 300px) auto auto; column-gap: 28px; row-gap: 4px; text-align: left; padding: 22px 28px; }
+  .fim #fim { display: grid; } #resultado { grid-area: t; align-self: end; font-size: 36px; } #dica { grid-area: d; align-self: start; } #ordem { grid-area: o; width: 296px; margin: 0; } #denovo { grid-area: b; align-self: center; }
+}
+@media (max-width: 760px) {
+  #mesa { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; max-width: 460px; }
+  .carta { padding: 17px 2px 9px; } .carta canvas { width: min(82%, 54px); } .carta .nome { font-size: clamp(11.5px, 3.3vw, 14.5px); }
+  .carta::before { top: 5px; width: 8px; height: 8px; } #rodape { gap: 10px; padding-inline: 10px; } nav { flex-direction: column-reverse; align-items: flex-end; } nav button { font-size: 15px; }
+  #ordem li { width: 46px; } #fim { padding: 14px; }
+}
+@media (max-height: 560px) { .carta .nome { font-size: 13px; } .carta canvas { width: 42px; } #rodape { gap: 6px; padding-bottom: 8px; } #dica { display: none; } #ordem li { width: 42px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Globo de Natal</title>
+<meta name="description" content="Dez itens, uma única ordem certa. Descubra por onde o Natal começa.">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<link rel="preload" href="fonts/elsie-swash-caps-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="tela" aria-label="Globo de neve em 3D. Arraste para girar."></canvas>
+<header>
+  <div><h1>O Globo de Natal</h1><p id="placar"></p></div>
+  <nav><button id="agitar" type="button" hidden>Agitar e recomeçar</button><button id="som" type="button">Som ligado</button></nav>
+</header>
+<main id="rodape">
+  <p id="fala" role="status" aria-live="polite"></p>
+  <div id="mesa" role="group" aria-label="Itens para colocar no globo"></div>
+  <section id="fim" aria-label="Resultado">
+    <h2 id="resultado"></h2><p id="dica"></p><ol id="ordem"></ol>
+    <button id="denovo" type="button">Agitar o globo</button>
+  </section>
+</main>
+<div id="carregando">Polindo o vidro…</div>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
